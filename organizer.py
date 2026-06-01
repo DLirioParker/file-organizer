@@ -1,14 +1,20 @@
 import os
 import shutil
+import time
+from tqdm import tqdm
 from pathlib import Path
 
+print("\n=========================================")
+print("=== Organizer - Organize Your Folders ===")
+print("=========================================\n")
 path = input("Enter folder path: ")
 files = os.listdir(path)
-#new_folder = None
+count = 0
+start = time.time()
 
-print(files)
-
-for file in files:
+for file in tqdm(files, desc="Organizing"):
+    count += 1
+    
     extension = Path(file).suffix
 
     source = os.path.join(path, file)
@@ -22,7 +28,11 @@ for file in files:
     target = os.path.join(target_folder, file)
     
     shutil.move(source, target)
+    final_time = round(time.time() - start, 2)
 
-print("\n============")
-print("====DONE====") 
-print("============\n") 
+
+print("\n=======================")
+print("======  --DONE--  ======") 
+print("=======================\n")
+print(f"Files organized: {count}")
+print(f"Time: {final_time}")
